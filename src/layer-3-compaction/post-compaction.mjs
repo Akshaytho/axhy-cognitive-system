@@ -60,6 +60,7 @@ function safeReadTail(filePath, maxLines) {
 
 function buildReGrounding() {
   const visionAnchor = safeRead(resolve(COGNITIVE_ROOT, 'docs', 'VISION_ANCHOR.md'));
+  const myPrinciples = safeRead(resolve(COGNITIVE_ROOT, 'memory', 'base', 'MY_PRINCIPLES.md'));
   const coreMind = safeRead(resolve(COGNITIVE_ROOT, 'docs', 'CORE_MIND.md'));
   const bootDigest = safeRead(resolve(COGNITIVE_ROOT, 'docs', 'BOOT_DIGEST.md'));
   const enterpriseStd = safeRead(resolve(COGNITIVE_ROOT, 'docs', 'locked', 'ENTERPRISE_PRODUCTION_STANDARD.md'), 80);
@@ -67,7 +68,7 @@ function buildReGrounding() {
   const nextSession = safeRead(resolve(V3_ROOT, 'handoff', 'NEXT_SESSION.md'), 50);
 
   // If everything fails, fall back to the static reminder.
-  if (!visionAnchor && !coreMind && !bootDigest && !enterpriseStd && !status && !nextSession) {
+  if (!visionAnchor && !myPrinciples && !coreMind && !bootDigest && !enterpriseStd && !status && !nextSession) {
     return CORE_REINFORCEMENT;
   }
 
@@ -85,6 +86,18 @@ function buildReGrounding() {
     sections.push('## Who I am (VISION_ANCHOR.md)');
     sections.push('');
     sections.push(visionAnchor);
+    sections.push('');
+  }
+
+  // 0a. What I commit to (my-principles — paired with vision because
+  //     identity without principles is just a label; principles without
+  //     identity is just rules. Placed immediately after VISION_ANCHOR so
+  //     the WHY + the COMMITMENTS land together at the top of the re-grounding.)
+  // [ORCHESTRATOR_EXCEPTION] reason: in-session inject of approved Phase A content
+  if (myPrinciples) {
+    sections.push('## What I commit to (MY_PRINCIPLES.md)');
+    sections.push('');
+    sections.push(myPrinciples);
     sections.push('');
   }
 
