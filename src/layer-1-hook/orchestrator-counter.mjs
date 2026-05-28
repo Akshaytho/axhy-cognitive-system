@@ -95,6 +95,7 @@ function hasExceptionMarker(toolInput) {
     toolInput.description,
     toolInput.old_string,
     toolInput.new_string,
+    toolInput.content,
   ];
   return fields.some(
     f => typeof f === 'string' && f.includes('[ORCHESTRATOR_EXCEPTION]')
