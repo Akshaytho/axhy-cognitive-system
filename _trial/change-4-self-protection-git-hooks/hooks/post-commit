@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+# [ORCHESTRATOR_EXCEPTION] trial overlay wrapper — Change-4 self-protection
+# post-commit wrapper for axhy-cognitive-system repo itself.
+#
+# Delegates to layer-4 post-commit.mjs which:
+#   - Writes brain-stale marker (/tmp/axhy-brain-stale-since.txt) when DATABASE_URL absent
+#   - Dispatches background graph + brain rebuild when DATABASE_URL present
+#   - Cleans up brain rebuild lock on failure
+#
+# Never blocks commits (post-commit cannot fail the commit).
+
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+COGNITIVE_SYSTEM="${AXHY_COGNITIVE_SYSTEM:-$(cd "$(dirname "$0")/.." && pwd)}"
+export AXHY_REPO_ROOT="${AXHY_REPO_ROOT:-$COGNITIVE_SYSTEM}"
+
+node "$COGNITIVE_SYSTEM/src/layer-4-git/post-commit.mjs" || true

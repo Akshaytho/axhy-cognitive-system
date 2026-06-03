@@ -117,7 +117,7 @@ check('.claude/settings.json is NOT guardrail-optional', !isGuardrailOptional('.
 console.log('\n4. Plan guardrail classification:');
 check('docs/plans/sprint.md IS plan-guarded', isPlanFile('docs/plans/sprint.md'));
 check('docs/personas/worker/spec.md IS plan-guarded', isPlanFile('docs/personas/worker/spec.md'));
-check('handoff/STATUS.md IS plan-guarded', isPlanFile('handoff/STATUS.md'));
+check('handoff/NEXT_SESSION.md IS plan-guarded', isPlanFile('handoff/NEXT_SESSION.md'));
 check('SPRINT_PLAN.md IS plan-guarded', isPlanFile('SPRINT_PLAN.md'));
 check('IMPLEMENTATION_PLAN.md IS plan-guarded', isPlanFile('IMPLEMENTATION_PLAN.md'));
 check('docs/plans/sprint.md is NOT guardrail-optional', !isGuardrailOptional('docs/plans/sprint.md'));
@@ -172,11 +172,11 @@ check('handoff/done-memos/slice1.md IS done-memo', isDoneMemo('handoff/done-memo
 check('DONE-MEMO.md IS done-memo', isDoneMemo('DONE-MEMO.md'));
 check('README.md is NOT done-memo', !isDoneMemo('README.md'));
 check('docs/plans/sprint.md is NOT done-memo', !isDoneMemo('docs/plans/sprint.md'));
-check('handoff/STATUS.md is NOT done-memo', !isDoneMemo('handoff/STATUS.md'));
+check('handoff/NEXT_SESSION.md is NOT done-memo', !isDoneMemo('handoff/NEXT_SESSION.md'));
 
 console.log('\n10. Quality gate grading:');
 const { gradeFindings, runPatternChecks } = await import('./layer-2-guardrail/quality-gate.mjs');
-check('Zero findings → L5 Distinguished', gradeFindings([]).grade === 'L5');
+check('Zero findings → L4 Principal (stub-capped)', gradeFindings([]).grade === 'L4');
 check('Zero findings passes', gradeFindings([]).pass === true);
 const fakeCriticals = [{ weight: 'critical' }, { weight: 'critical' }, { weight: 'critical' }];
 check('3 criticals → L1 Junior', gradeFindings(fakeCriticals).grade === 'L1');
@@ -187,7 +187,7 @@ check('4 highs does NOT pass', gradeFindings(fakeHighs).pass === false);
 const fakeOneHigh = [{ weight: 'high' }];
 check('1 high → L3 Senior (passes)', gradeFindings(fakeOneHigh).pass === true);
 const fakeMediums = [{ weight: 'medium' }];
-check('1 medium → L4 Principal', gradeFindings(fakeMediums).grade === 'L4');
+check('1 medium → L3 Senior (stub-capped)', gradeFindings(fakeMediums).grade === 'L3');
 
 console.log('\n11. MCP server tool registration:');
 const { EDIT_TOOL_DEFINITION, PLAN_TOOL_DEFINITION, DONE_TOOL_DEFINITION } = await import('./layer-2-guardrail/server.mjs');

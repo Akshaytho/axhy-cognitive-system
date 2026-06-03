@@ -219,4 +219,4 @@ export function validateEnterpriseStandardWeakening(content) {
   };
 }
 
-export { CATEGORIES, PRODUCT_TERMS, CORE_TERMS };
+export { CATEGORIES, PRODUCT_TERMS, CORE_TERMS, EXTERNAL_INDICATORS };

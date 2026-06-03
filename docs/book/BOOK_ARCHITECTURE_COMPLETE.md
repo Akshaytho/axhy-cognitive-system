@@ -24,7 +24,7 @@ The Axhy cognitive system moved from preloading ~25,000 tokens of context at boo
 
 2. **The Book (~96,000t, cold):** All product rules, feedback files, locked docs, specs, and master plan content indexed in pgvector (brain_entries table). Retrieved via `impactCheck("plain English description of task")` when needed. Section-level embeddings via field fanout.
 
-3. **Working Focus (<5,000t, hot):** Current slice handoff (NEXT_SESSION.md + STATUS.md), memory index (pointers only), and master plan digest (navigation summary). Loaded at boot.
+3. **Working Focus (<5,000t, hot):** Current slice handoff (`NEXT_SESSION.md`), memory index (pointers only), and master plan digest (navigation summary). Loaded at boot.
 
 4. **Self-Questioning Retrieval:** The AI decides when to open the Book. impactCheck surfaces relevant brain content for the current task. The AI does not preload — it asks.
 
@@ -67,7 +67,7 @@ The Axhy cognitive system moved from preloading ~25,000 tokens of context at boo
 - `BOOT_DIGEST.md` — universal rules at-a-glance
 - `MASTER_PLAN_DIGEST.md` — navigation summary of the master plan
 - Memory index (headers only, no file content)
-- Handoff: `NEXT_SESSION.md` + `STATUS.md`
+- Handoff: `NEXT_SESSION.md`
 
 **Cold (retrieved via impactCheck on demand):**
 - 19 feedback/learning memory files

@@ -124,8 +124,8 @@ describe('AUDIT: Pre-edit-guard file routing', () => {
     assert.match(r.stderr, /check_before_done/);
   });
 
-  it('handoff/STATUS.md → plan-guarded → blocks without plan approval', () => {
-    const r = runGuard('handoff/STATUS.md');
+  it('handoff/NEXT_SESSION.md → plan-guarded → blocks without plan approval', () => {
+    const r = runGuard('handoff/NEXT_SESSION.md');
     assert.equal(r.exitCode, 2, 'Handoff file should be plan-guarded');
     assert.match(r.stderr, /check_before_plan/);
   });

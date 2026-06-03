@@ -1,0 +1,20 @@
+#!/usr/bin/env sh
+# [ORCHESTRATOR_EXCEPTION] trial overlay wrapper — Change-4 self-protection
+# commit-msg wrapper for axhy-cognitive-system repo itself.
+#
+# Delegates to layer-4 commit-msg.mjs which enforces:
+#   - Commit message references rule break when learning files are staged
+#   - Learning files have required check_pattern frontmatter
+#   - Anti-gaming: pattern matches 1-30 real files
+#
+# Passes the commit-message-file path through as $1 (per git hook contract).
+
+set -e
+
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+COGNITIVE_SYSTEM="${AXHY_COGNITIVE_SYSTEM:-$(cd "$(dirname "$0")/.." && pwd)}"
+export AXHY_REPO_ROOT="${AXHY_REPO_ROOT:-$COGNITIVE_SYSTEM}"
+
+node "$COGNITIVE_SYSTEM/src/layer-4-git/commit-msg.mjs" "$1"

@@ -75,11 +75,11 @@ Turborepo monorepo: `apps/` (worker-mobile, supervisor-mobile, admin-web, backen
 - On erasure: scrub personal columns, work records stay forever anonymized. Same database.
 - State machines: VisitState, WorkerState, SiteState, LeaveRequestState, DeviceState.
 
-## Current Build Status (verify against STATUS.md)
+## Current Build Status (verify against NEXT_SESSION.md)
 
 Worker mobile capture flow through sub-slice 2b-4 DONE. Admin/HR backend wave-2-prep DONE. Super-admin owner bootstrap DONE and deployed to Railway prod. Next: wave-2 cross-persona QA, then leave/swap request machines.
 
-> This section can become stale. Always verify current progress against `axhy-v3/handoff/STATUS.md` and `axhy-v3/handoff/NEXT_SESSION.md`.
+> This section can become stale. Always verify current progress against `axhy-v3/handoff/NEXT_SESSION.md`.
 
 ## Future Iterations (not started)
 

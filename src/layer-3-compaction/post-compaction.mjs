@@ -64,11 +64,10 @@ function buildReGrounding() {
   const coreMind = safeRead(resolve(COGNITIVE_ROOT, 'docs', 'CORE_MIND.md'));
   const bootDigest = safeRead(resolve(COGNITIVE_ROOT, 'docs', 'BOOT_DIGEST.md'));
   const enterpriseStd = safeRead(resolve(COGNITIVE_ROOT, 'docs', 'locked', 'ENTERPRISE_PRODUCTION_STANDARD.md'), 80);
-  const status = safeReadTail(resolve(V3_ROOT, 'handoff', 'STATUS.md'), 50);
-  const nextSession = safeRead(resolve(V3_ROOT, 'handoff', 'NEXT_SESSION.md'), 50);
+  const nextSession = safeRead(resolve(V3_ROOT, 'handoff', 'NEXT_SESSION.md'), 80);
 
   // If everything fails, fall back to the static reminder.
-  if (!visionAnchor && !myPrinciples && !coreMind && !bootDigest && !enterpriseStd && !status && !nextSession) {
+  if (!visionAnchor && !myPrinciples && !coreMind && !bootDigest && !enterpriseStd && !nextSession) {
     return CORE_REINFORCEMENT;
   }
 
@@ -101,16 +100,8 @@ function buildReGrounding() {
     sections.push('');
   }
 
-  // 1. Where am I? (most actionable — read first)
-  if (status) {
-    sections.push('## Where I am (STATUS.md — recent)');
-    sections.push('');
-    sections.push(status);
-    sections.push('');
-  }
-
   if (nextSession) {
-    sections.push('## What is next (NEXT_SESSION.md — head)');
+    sections.push('## Current handoff (NEXT_SESSION.md)');
     sections.push('');
     sections.push(nextSession);
     sections.push('');
@@ -146,7 +137,7 @@ function buildReGrounding() {
   sections.push('- DO NOT rely only on the compact summary — it lacks the identity above');
   sections.push('- Before any code change, call `check_before_edit` (still required after compact)');
   sections.push('- If brain is offline (impactCheck returns empty), surface to founder before production work');
-  sections.push('- Current slice context is in the STATUS section above — verify against actual files before continuing');
+  sections.push('- Current slice context is in the NEXT_SESSION section above — verify against actual files before continuing');
   sections.push('- Read-state is now compact-aware — files read BEFORE this compaction must be re-Read, files read AFTER are trusted');
   sections.push('');
 

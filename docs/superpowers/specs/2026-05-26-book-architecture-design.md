@@ -35,7 +35,7 @@ Reduce session boot context from ~25,000+ tokens to ~3,600 tokens while maintain
 |  Stored: ~96,000 tokens                             |
 +-----------------------------------------------------+
 |  WORKING FOCUS (current task, disposable)           |
-|  STATUS.md + NEXT_SESSION.md + current slice files  |
+|  NEXT_SESSION.md + current slice files              |
 |  + impactCheck results for current intent           |
 |  Target: <5,000 tokens at any moment                |
 +-----------------------------------------------------+
@@ -58,7 +58,7 @@ Reduce session boot context from ~25,000+ tokens to ~3,600 tokens while maintain
 3. Four-gate workflow rule + no-bypass rule
 4. Book retrieval triggers ("open the Book when uncertain")
 5. Memory indexes (MEMORY.md + MEMORY_V3.md — auto-loaded, small)
-6. Current slice/handoff (STATUS.md + NEXT_SESSION.md)
+6. Current slice/handoff (`NEXT_SESSION.md`)
 7. Current known unresolved risks (from handoff)
 
 ### 2.2 What moves cold
@@ -189,7 +189,7 @@ promote_to_locked: false
   1. Run audit
   2. Run brain:build (if new docs exist since last build)
   3. Book health check (verify brain has entries for locked docs, feedback files, learnings; verify digest freshness)
-  4. Read handoff (STATUS.md + NEXT_SESSION.md)
+  4. Read handoff (`NEXT_SESSION.md`)
   5. Summarize where we left off + what's next
 
 - VERIFY: All 78 memory files are embedded in pgvector (run brain:build, check coverage)
@@ -358,7 +358,7 @@ Reduced from 9 steps to 5:
 1. **Run audit** — `pnpm --filter @axhy/ai-tools run audit` (unchanged)
 2. **Run brain:build (unconditional)** — `export $(grep OPENAI_API_KEY apps/backend/.env.local) && FIELD_FANOUT_ENABLED=true railway run --service Postgres -- pnpm --filter @axhy/ai-tools brain:build`. The builder is idempotent: it SHA-256-hashes every scanned file and short-circuits to "unchanged" when nothing has moved. A typical no-new-doc run costs ~3 seconds and zero OpenAI calls. **Do not gate this step on a heuristic about what changed** — trust the tool, not the model's judgment. Skip only if Railway/OpenAI env is genuinely unavailable, and surface that fact in the boot summary explicitly.
 3. **Book health check (produce fresh artifact)** — `railway run --service Postgres -- npm run test:brain-health`. Quote the script's summary line verbatim ("Summary: N checks — X passed, Y failed, Z warnings") in the boot summary. If the script cannot run (env missing, DB unreachable, known script bug), state that explicitly and fall back to a manual MCP `impact_search` against 3-5 representative queries with the result snapshot quoted verbatim. **Never substitute prior-session memory or session-retrospective observations for current external-state claims.**
-4. **Read handoff** — STATUS.md + NEXT_SESSION.md
+4. **Read handoff** — `NEXT_SESSION.md`
 5. **Summarize** — where we left off + what's next, including the verbatim brain-health summary from step 3 and any step-2 deviation.
 
 **Discipline rule (codified from 2026-05-26 boot failure):** The boot summary may never cite a prior-session observation about external state (DB contents, test pass/fail counts, deploy status, brain content gaps) as current truth. External state can only be reported by re-running the check now. Past observations are context for *understanding* the system, not *evidence* for claims about its present state. A memory-cited external-state fact in a boot summary without a corresponding fresh check is a discipline violation regardless of whether the fact happens to still be accurate. The audit pattern lives in `docs/learnings/2026-05-26-all-boot-stale-memory-citation.md`.
@@ -382,8 +382,7 @@ Reduced from 9 steps to 5:
 - CORE_MIND.md (full)
 - BOOT_DIGEST.md (full)
 - ENTERPRISE_PRODUCTION_STANDARD.md (head 80 lines)
-- STATUS.md (tail 50 lines)
-- NEXT_SESSION.md (head 50 lines)
+- NEXT_SESSION.md
 
 This is ~4K tokens — already aligned with the Book Architecture identity seed concept.
 

@@ -11,7 +11,7 @@
  *
  * This gate verifies the slice is ready to commit:
  *   - tests passed
- *   - handoff/STATUS.md updated
+ *   - handoff/NEXT_SESSION.md updated
  *   - coverage notes substantive
  *   - self-reasoning summary recorded
  *   - enterprise preflight (check_before_build) was run for this slice
@@ -295,7 +295,7 @@ export async function checkBeforeDone({
 
   if (!handoffUpdated) {
     preflightFailures.push(
-      'Handoff files not updated. Before declaring done, update NEXT_SESSION.md and STATUS.md ' +
+      'Handoff file not updated. Before declaring done, update NEXT_SESSION.md ' +
       'so the next session knows the current state without hunting for done memos.'
     );
   }

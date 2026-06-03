@@ -276,7 +276,7 @@ const DONE_TOOL_DEFINITION = {
       },
       handoff_updated: {
         type: 'boolean',
-        description: 'Whether NEXT_SESSION.md and STATUS.md were updated to reflect this slice completion. Required so the next session knows current state.',
+        description: 'Whether NEXT_SESSION.md was updated to reflect this slice completion. Required so the next session knows current state.',
       },
     },
     required: ['intent', 'slice_name', 'done_memo_file', 'slice_files', 'screenshots_taken', 'typecheck_passed', 'tests_passed', 'coverage_notes', 'self_reasoning_summary', 'handoff_updated'],

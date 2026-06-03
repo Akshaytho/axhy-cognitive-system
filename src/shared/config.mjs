@@ -148,14 +148,7 @@ let _hmacSecret = null;
 
 function getHmacSecret() {
   if (_hmacSecret) return _hmacSecret;
-  // Derive from package.json content + cognitive system root path.
-  // Deterministic across all processes reading from the same repo.
-  // Changes if package.json changes (invalidates old state — intentional).
-  const pkgPath = resolve(COGNITIVE_SYSTEM_ROOT, 'package.json');
-  let pkgContent = '';
-  try { pkgContent = readFileSync(pkgPath, 'utf-8'); } catch {}
   _hmacSecret = createHash('sha256')
-    .update(pkgContent)
     .update(COGNITIVE_SYSTEM_ROOT)
     .update('axhy-state-integrity-v1')
     .digest('hex');
@@ -202,7 +195,7 @@ export function getFileReadTimestamp(filePath) {
       const reads = JSON.parse(readFileSync(candidate, 'utf-8'));
       const ts = reads[filePath];
       if (typeof ts === 'number' && ts > mostRecent) mostRecent = ts;
-    } catch {}
+    } catch { }
   }
   return mostRecent;
 }
@@ -221,7 +214,7 @@ export function getLastCompactTimestamp() {
       const data = JSON.parse(readFileSync(candidate, 'utf-8'));
       const ts = data && typeof data.last_compact_at === 'number' ? data.last_compact_at : 0;
       if (ts > mostRecent) mostRecent = ts;
-    } catch {}
+    } catch { }
   }
   return mostRecent;
 }
@@ -268,7 +261,7 @@ export function readStateFromAny(suffix) {
       const parsed = JSON.parse(readFileSync(candidate, 'utf-8'));
       const ts = parsed && typeof parsed.timestamp === 'number' ? parsed.timestamp : 0;
       if (ts > bestTs) { best = parsed; bestTs = ts; }
-    } catch {}
+    } catch { }
   }
   return best;
 }

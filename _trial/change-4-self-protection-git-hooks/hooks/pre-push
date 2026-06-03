@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+# [ORCHESTRATOR_EXCEPTION] trial overlay wrapper — Change-4 self-protection
+# pre-push wrapper for axhy-cognitive-system repo itself.
+#
+# Delegates to layer-4 pre-push.mjs which runs:
+#   - Graph audit (if DATABASE_URL set)
+#   - Session compliance audit (catches --no-verify commits)
+#   - Diff-based gaming pattern detection
+
+set -e
+
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+COGNITIVE_SYSTEM="${AXHY_COGNITIVE_SYSTEM:-$(cd "$(dirname "$0")/.." && pwd)}"
+export AXHY_REPO_ROOT="${AXHY_REPO_ROOT:-$COGNITIVE_SYSTEM}"
+
+node "$COGNITIVE_SYSTEM/src/layer-4-git/pre-push.mjs"

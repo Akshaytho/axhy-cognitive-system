@@ -146,7 +146,7 @@ scorecard:
 | Class | Definition | Can prove current external state? | Example |
 |-------|-----------|----------------------------------|---------|
 | `verified_now` | Artifact produced by a tool in this session | Yes | `brain:build` output, test run, `impact_search` result |
-| `verified_this_session` | File read or command output from this session | Yes (for file contents, not external services) | Reading `STATUS.md`, `git log` output |
+| `verified_this_session` | File read or command output from this session | Yes (for file contents, not external services) | Reading `NEXT_SESSION.md`, `git log` output |
 | `prior_session_claim` | Observation or memory from a previous session | **No** — must be re-verified | S339 brain baseline, past test results |
 | `historical` | Design decision, locked doc, or architectural fact | Yes (for decisions, not system state) | "Iterations 1-4 are LOCKED", "pricing is Rs 8/visit" |
 
@@ -232,7 +232,7 @@ promote_to_locked: false
 5. Read v3 memory index (headers only)
 6. Read BOOT_DIGEST.md
 7. Read MASTER_PLAN_DIGEST.md
-8. Read handoff (NEXT_SESSION.md + STATUS.md)
+8. Read handoff (`NEXT_SESSION.md`)
 9. Acknowledge discipline gates
 10. Summarize where we left off + what's next
 ```
@@ -321,7 +321,7 @@ These constraints are founder-specified and cannot be modified during implementa
 3. **Do not weaken any guardrail** — pre-edit-guard, bash-guard, check_before_build, check_before_edit, check_before_commit, check_before_done, memory firewall, scanner learning all remain at current enforcement levels
 4. **Do not delete any memory files** — the Self-Learning Layer adds new files, never removes existing ones
 5. **Do not remove Book index or memory index from boot** — both remain in the boot sequence
-6. **Do not remove current slice handoff from boot** — NEXT_SESSION.md + STATUS.md stay
+6. **Do not remove current slice handoff from boot** — `NEXT_SESSION.md` stays
 7. **Do not change brain schema or MCP tool definitions** — brain_entries table, pgvector indexes, impact_search/impactCheck tool signatures unchanged
 8. **Do not change hook commands in settings.json** — all hook triggers remain as configured
 9. **Do not change .axhy/config.json budgets or timeouts** — edit limits, approval windows, scan thresholds unchanged

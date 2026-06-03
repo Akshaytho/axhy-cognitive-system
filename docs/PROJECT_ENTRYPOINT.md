@@ -17,12 +17,12 @@ Hates pre-deferred features. Prefers plain English + real-world reasoning.
 - Master plan: `/Users/thotaakshay/.claude/plans/now-i-think-it-functional-kernighan.md`
 - v3 memory: `~/.claude/projects/-Users-thotaakshay-eclean-workspace/memory/v3/MEMORY_V3.md`
 - Locked docs: `axhy-v3/docs/locked/` (12 constitutional docs, never modify without founder)
-- Handoff: `axhy-v3/handoff/NEXT_SESSION.md` + `axhy-v3/handoff/STATUS.md`
+- Handoff: `axhy-v3/handoff/NEXT_SESSION.md`
 
 ## On Session Start (lean boot — no context bloat)
 1. Run audit: `pnpm --filter @axhy/ai-tools run audit`
 2. Read v3 memory INDEX only (`MEMORY_V3.md`) — do NOT read all feedback files at boot
-3. Read handoff (`NEXT_SESSION.md` + `STATUS.md`)
+3. Read handoff (`NEXT_SESSION.md`)
 4. Summarize where we left off
 
 Do NOT read the full master plan at boot. Do NOT read all feedback_*.md files.

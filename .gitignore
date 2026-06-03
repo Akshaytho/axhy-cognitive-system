@@ -6,3 +6,6 @@ docs/challenges/
 docs/activity/
 docs/scanner-proposals/*.json
 docs/audits/
+_trial/**/_test/retros-output/
+_trial/**/_test/run-log.txt
+_trial/**/_test/**/*.jsonl

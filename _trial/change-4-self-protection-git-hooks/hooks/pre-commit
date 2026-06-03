@@ -1,0 +1,47 @@
+#!/usr/bin/env sh
+# [ORCHESTRATOR_EXCEPTION] trial overlay wrapper — Change-4 self-protection
+# pre-commit wrapper for axhy-cognitive-system repo itself.
+#
+# Delegates to layer-4 pre-commit.mjs (the same pipeline used by axhy-v3)
+# PLUS invokes the two layer-1 orphan checks the audit flagged as never wired:
+#   - memory-dates-check.mjs (warns on relative-time tokens in memory/learnings/retros)
+#   - vision-anchor-size-check.mjs (warns when VISION_ANCHOR.md exceeds threshold)
+#
+# Short-circuit: if no files are staged, skip everything and exit 0.
+
+set -e
+
+# NVM if present (matches axhy-v3 husky pattern).
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+# Resolve cognitive system root. When this hook lives in
+# axhy-cognitive-system/.husky/pre-commit, the repo root is one level up.
+# When run from _trial/.../hooks/ during tests, the test runner sets
+# AXHY_COGNITIVE_SYSTEM explicitly so this fallback is not used.
+COGNITIVE_SYSTEM="${AXHY_COGNITIVE_SYSTEM:-$(cd "$(dirname "$0")/.." && pwd)}"
+# Honor caller-provided AXHY_REPO_ROOT (trial tests); else default to COGNITIVE_SYSTEM.
+export AXHY_REPO_ROOT="${AXHY_REPO_ROOT:-$COGNITIVE_SYSTEM}"
+
+# Short-circuit: nothing staged then nothing to validate.
+# Query the repo being committed to (AXHY_REPO_ROOT), not script home.
+STAGED=$(git -C "$AXHY_REPO_ROOT" diff --cached --name-only 2>/dev/null || true)
+if [ -z "$STAGED" ]; then
+  echo "[pre-commit] No staged files — skipping checks."
+  exit 0
+fi
+
+# Main pipeline (layer-4 — lint-staged, persona guard, locked-doc challenge,
+# session audit, learning warnings).
+# AXHY_C4_SKIP_LAYER4 is a TRIAL-ONLY hatch used by _test/run-tests.mjs to
+# isolate orphan-check wiring from pnpm/lint-staged availability in temp
+# repos. Production must NEVER set this; install.sh does not propagate it.
+if [ "${AXHY_C4_SKIP_LAYER4:-0}" != "1" ]; then
+  node "$COGNITIVE_SYSTEM/src/layer-4-git/pre-commit.mjs"
+fi
+
+# Orphan check 1: relative-time tokens. Warning-only (script always exits 0).
+node "$COGNITIVE_SYSTEM/src/layer-1-hook/memory-dates-check.mjs" || true
+
+# Orphan check 2: VISION_ANCHOR.md size threshold. Warning-only.
+node "$COGNITIVE_SYSTEM/src/layer-1-hook/vision-anchor-size-check.mjs" || true
